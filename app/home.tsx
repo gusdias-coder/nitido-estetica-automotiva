@@ -14,7 +14,7 @@ import {
 import { useState, useEffect, useRef } from "react";
 import { useOrder } from "./store";
 import { notes, services } from "./catalog";
-const path = "/images/automotive/";
+import { automotiveAssets as path } from "./assets";
 export function Action() {
   const { order } = useOrder();
   return (

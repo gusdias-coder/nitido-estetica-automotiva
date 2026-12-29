@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { automotiveAssets } from "./assets";
 import { useState } from "react";
 import { ArrowUpRight, Plus, Check, Eye, EyeOff } from "lucide-react";
 import { parts, finishes, toggle } from "./catalog";
@@ -60,7 +61,7 @@ export default function Protection() {
       <div className="car">
         <svg viewBox="145 123 620 350" aria-label="Hyundai NPX1 em estúdio">
           <image
-            href="/images/automotive/estudio.webp"
+            href={automotiveAssets + "estudio.webp"}
             width="900"
             height="600"
           />

@@ -4,7 +4,7 @@ Demonstração conceitual em Next.js, TypeScript e Tailwind. A página inicial o
 
 ## Execução
 
-Use Node 24 e npm. Execute `npm ci` e `npm run dev`. Abra http://localhost:3000. Para produção local, rode `npm run build` e `npm start`.
+Use Node 24 e npm. Execute `npm ci` e `npm run dev`. Abra http://localhost:3000. O comando `npm run build` exporta o site estático em `out/`.
 
 ## Configuração
 
@@ -12,7 +12,7 @@ Use Node 24 e npm. Execute `npm ci` e `npm run dev`. Abra http://localhost:3000.
 - Para substituir imagens, atualize `public/images/automotive`, os enquadramentos em `app/style.css` e os créditos em ASSET_CREDITS.md.
 - Para habilitar a abertura do WhatsApp, copie .env.example para .env.local e defina NEXT_PUBLIC_WHATSAPP com DDI, DDD e número. Refazer o build após mudar a variável. Vazio ativa a cópia local. O pedido registra uma preferência de agenda e preços simulados. Modelo, ano e agenda ficam em memória apenas durante a navegação.
 - O configurador usa a fotografia do Hyundai NPX1, regiões SVG alinhadas à carroceria e uma lista sincronizada. O ícone de olho alterna a foto original e as seleções. Os acabamentos são aproximações de cor nas áreas visíveis. O comparador mostra dois momentos de uma pré-lavagem. Para mostrar correção de pintura, será necessário um par correspondente. A integração 3D depende de um GLB licenciado com seis regiões identificadas. Ao integrar 3D, carregar sob demanda, sincronizar com as áreas atuais e preservar a vista 2D em falhas.
-- Para publicação autorizada na Vercel, importar o diretório do projeto como Next.js, definir SITE_URL com a origem HTTPS final, configurar o contato se aplicável e executar o deploy. A indexação está desativada em app/layout.tsx.
+- O GitHub Pages publica a raiz de `main` em https://gusdias-coder.github.io/nitido-estetica-automotiva/. Depois de alterar o código, rode `npm run build`, copie o conteúdo de `out/` para a raiz com `cp -a out/. .` e envie a exportação junto com o código. Preserve `.nojekyll` para o Pages servir os arquivos de `_next/`.
 
 ## Verificação
 
