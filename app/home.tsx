@@ -13,7 +13,15 @@ import {
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useOrder } from "./store";
-import { notes, services } from "./catalog";
+import {
+  notes,
+  services,
+  care,
+  needs,
+  suggestions,
+  price,
+  money,
+} from "./catalog";
 import { automotiveAssets as path } from "./assets";
 export function Action() {
   const { order } = useOrder();
@@ -23,22 +31,6 @@ export function Action() {
       <ArrowUpRight size={20} />
     </Link>
   );
-}
-export function MobileAction() {
-  const [visible, show] = useState(false);
-  useEffect(() => {
-    const hero = document.querySelector(".hero")!;
-    const observer = new IntersectionObserver(([entry]) =>
-      show(entry.boundingClientRect.bottom < 0),
-    );
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, []);
-  return visible ? (
-    <div className="floating">
-      <Action />
-    </div>
-  ) : null;
 }
 export function Hero() {
   const [index, set] = useState(0);
@@ -122,11 +114,11 @@ export function Hero() {
   }, []);
   const [src, alt, title, emphasis, caption] = [
     [
-      "lavagem-porsche",
-      "Lavagem de um Porsche em uma oficina iluminada",
-      "Seu carro merece",
-      "esse cuidado.",
-      "Lavagem detalhada",
+      "coupe",
+      "Detalhe da pintura de um Lamborghini preto sob luz lateral",
+      "Proteção",
+      "peça por peça.",
+      "Película de proteção • PPF",
     ],
     [
       "correcao",
@@ -175,31 +167,39 @@ export function Hero() {
       </div>
       <div className="wrap heroInner">
         <div className="copy">
-          <div className="eyebrow">Estética automotiva premium</div>
+          <div className="eyebrow">Nítido / Estúdio demonstrativo</div>
           <h1 key={src}>
             <span>{title}</span> <em>{emphasis}</em>
           </h1>
           <p>
             {
               [
-                "Da lavagem à proteção da pintura, escolha os cuidados para o seu carro e monte um orçamento em poucos passos.",
+                "Escolha onde aplicar a película PPF e teste acabamentos direto na foto do carro.",
                 "Entenda quando o polimento pode corrigir riscos superficiais e devolver profundidade à cor.",
                 "Escolha a limpeza de bancos, carpetes e acabamentos de acordo com os materiais do seu carro.",
               ][index]
             }
           </p>
           <div className="actions">
-            <Action />
-            <a href="#servicos">
-              Ver serviços <ArrowDown size={17} />
+            <a
+              className="btn"
+              href={["#protecao", "#servicos", "#servicos"][index]}
+            >
+              {index === 0 ? "Abrir simulador" : "Ver serviços"}{" "}
+              <ArrowDown size={17} />
             </a>
+            <Link href="/orcamento">
+              Orçamento <ArrowUpRight size={17} />
+            </Link>
           </div>
         </div>
         <div className="heroFoot">
           <div className="caption" key={src}>
             <i
               aria-hidden="true"
-              className={"bi bi-" + ["droplet", "stars", "car-front"][index]}
+              className={
+                "bi bi-" + ["shield-check", "stars", "car-front"][index]
+              }
             />
             {caption}
           </div>
@@ -237,7 +237,7 @@ export function Hero() {
     </div>
   );
 }
-export function Compare() {
+export function Compare({ work }: { work?: import("./portfolio").CaseStudy }) {
   const [value, set] = useState(50);
   const [playing, play] = useState(false);
   const [snap, setSnap] = useState(false);
@@ -247,9 +247,12 @@ export function Compare() {
       <div className="compare" data-snap={snap} hidden={playing}>
         <Image
           fill
-          src={path + "depois.webp"}
+          src={path + (work?.after ?? "depois.webp")}
           sizes="(max-width:760px) 100vw, 55vw"
-          alt="Lanterna e pintura cobertas pela espuma da pré-lavagem"
+          alt={
+            work?.result ??
+            "Lanterna e pintura cobertas pela espuma da pré-lavagem"
+          }
         />
         <div
           className="before"
@@ -258,8 +261,8 @@ export function Compare() {
           <Image
             fill
             sizes="(max-width:760px) 100vw, 50vw"
-            src={path + "antes.webp"}
-            alt="A mesma lanterna antes de aplicar a espuma"
+            src={path + (work?.before ?? "antes.webp")}
+            alt={work?.problem ?? "A mesma lanterna antes de aplicar a espuma"}
           />
         </div>
         <div className="divider" style={{ left: value + "%" }}>
@@ -267,7 +270,7 @@ export function Compare() {
         </div>
         <input
           type="range"
-          aria-label="Proporção antes da espuma"
+          aria-label="Proporção da imagem anterior ao tratamento"
           value={value}
           onChange={(e) => {
             setSnap(false);
@@ -309,13 +312,15 @@ export function Compare() {
           aria-label="Aplicação de espuma na lanterna e na pintura"
         />
       )}
-      <button className="inline" onClick={() => play(!playing)}>
-        <i
-          aria-hidden="true"
-          className={playing ? "bi bi-sliders" : "bi bi-play-circle"}
-        />
-        {playing ? "Voltar à comparação" : "Ver a aplicação em vídeo"}
-      </button>
+      {!work && (
+        <button className="inline" onClick={() => play(!playing)}>
+          <i
+            aria-hidden="true"
+            className={playing ? "bi bi-sliders" : "bi bi-play-circle"}
+          />
+          {playing ? "Voltar à comparação" : "Ver a aplicação em vídeo"}
+        </button>
+      )}
     </div>
   );
 }
@@ -338,76 +343,140 @@ export function Guide() {
     "gem",
     "palette",
   ];
-  const needIds = [0, 1, 2, 3, 3, -1];
+  const needIds = [0, 1, 2, 3, 3, 6];
   const current = Math.max(0, active);
   return (
-    <div className="guide">
-      <div>
-        {services.map((name, i) => (
-          <div key={name}>
-            <button
-              className="row"
-              aria-expanded={active === i}
-              onClick={() => set(active === i ? -1 : i)}
-            >
-              <i aria-hidden="true" className={"bi bi-" + icons[i]} />
-              {i === 3 ? "Película de proteção (PPF)" : name}
-              <ChevronDown />
-            </button>
-            {active === i && (
-              <div className="pb-6">
-                <p>{notes[i]}</p>
-                <Link
-                  href={i === 3 || i === 5 ? "#protecao" : "/orcamento"}
-                  className="inline"
-                  onClick={() => {
-                    if (i !== 3 && i !== 5)
-                      update({
-                        need: needIds[i],
-                        items: [...new Set([...order.items, i])],
-                      });
-                  }}
-                >
-                  {i === 3
-                    ? "Escolher peças"
-                    : i === 5
-                      ? "Testar acabamentos"
-                      : "Adicionar ao orçamento"}{" "}
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            )}
-          </div>
-        ))}
-        <Link
-          href="/orcamento"
-          className="inline help"
-          onClick={() => update({ need: 4 })}
-        >
-          <i className="bi bi-chat-dots" aria-hidden="true" />
-          Ainda tenho dúvida
-        </Link>
+    <>
+      <div className="diagnosis chips">
+        {needs.map(
+          (label, i) =>
+            i !== 4 && (
+              <button
+                key={label}
+                aria-pressed={order.need === i}
+                onClick={() => {
+                  update({ need: i });
+                  set(suggestions[i][0]);
+                }}
+              >
+                {label}
+              </button>
+            ),
+        )}
       </div>
-      <div className="serviceImage">
-        <div className="relative h-full">
-          <Image
-            key={current}
-            alt={
-              [
-                "Lavagem com espuma",
-                "Bancos e painel em couro",
-                "Politriz em uso",
-                "Detalhe do farol e capô",
-                "Acabamento com microfibra",
-                "Carro grafite em estúdio",
-              ][current]
-            }
-            src={path + visuals[current] + ".webp"}
-            fill
-            sizes="(max-width:760px) 100vw, 50vw"
-          />
+      <p aria-live="polite">
+        {suggestions[order.need]?.length
+          ? "Sugestão para seu carro · " +
+            suggestions[order.need].map((i) => services[i]).join(" ou ")
+          : "Selecione um objetivo ou explore os serviços abaixo."}
+      </p>
+      <div className="guide">
+        <div>
+          {services.map((name, i) => (
+            <div key={name}>
+              <button
+                className="row"
+                aria-expanded={active === i}
+                onClick={() => set(active === i ? -1 : i)}
+              >
+                <i aria-hidden="true" className={"bi bi-" + icons[i]} />
+                {i === 3 ? "Película de proteção (PPF)" : name}
+                <ChevronDown />
+              </button>
+              {active === i && (
+                <div className="pb-6">
+                  <p>{notes[i]}</p>
+                  <p>
+                    <strong>
+                      {care[i][0]} ·{" "}
+                      {i < 2
+                        ? "A partir de " + money(price(i, 0))
+                        : "Sob avaliação"}
+                    </strong>
+                    <br />
+                    {care[i][1]}
+                  </p>
+                  <Link
+                    href={i === 3 || i === 5 ? "#protecao" : "/orcamento"}
+                    className="inline"
+                    onClick={() => {
+                      if (i === 3 || i === 5) {
+                        const panel =
+                          document.querySelector<HTMLDetailsElement>(
+                            ".settings details",
+                          );
+                        if (panel) panel.open = i === 5;
+                      } else
+                        update({
+                          need: suggestions[order.need]?.includes(i)
+                            ? order.need
+                            : needIds[i],
+                          items: [...new Set([...order.items, i])],
+                        });
+                    }}
+                  >
+                    {i === 3
+                      ? "Escolher peças"
+                      : i === 5
+                        ? "Testar acabamentos"
+                        : "Adicionar ao orçamento"}{" "}
+                    <ArrowRight size={18} />
+                  </Link>
+                </div>
+              )}
+            </div>
+          ))}
+          <Link
+            href="/orcamento"
+            className="inline help"
+            onClick={() => update({ need: 4 })}
+          >
+            <i className="bi bi-chat-dots" aria-hidden="true" />
+            Ainda tenho dúvida
+          </Link>
+        </div>
+        <div className="serviceImage">
+          <div className="relative h-full">
+            <Image
+              key={current}
+              alt={
+                [
+                  "Lavagem com espuma",
+                  "Bancos e painel em couro",
+                  "Politriz em uso",
+                  "Detalhe do farol e capô",
+                  "Acabamento com microfibra",
+                  "Carro grafite em estúdio",
+                ][current]
+              }
+              src={path + visuals[current] + ".webp"}
+              fill
+              sizes="(max-width:760px) 100vw, 50vw"
+            />
+          </div>
         </div>
       </div>
-    </div>
+      <p className="fine">
+        Prazos e valores ilustrativos para um compacto. Confirme a duração após
+        a inspeção.
+      </p>
+      <details className="treatments">
+        <summary>Comparar tratamentos de pintura</summary>
+        {[
+          "Polimento reduz marcas no verniz. Não cria uma barreira contra impactos.",
+          "PPF absorve pequenos impactos nas peças cobertas. Não corrige riscos existentes.",
+          "Vitrificação facilita a limpeza. Não protege contra pedras.",
+          "Envelopamento altera a aparência. Não substitui o PPF contra impactos.",
+        ].map((line, i) => (
+          <p key={line}>
+            <strong>
+              {services[i + 2]} · {care[i + 2][0]}
+            </strong>
+            <br />
+            {line}
+          </p>
+        ))}
+      </details>
+    </>
   );
 }

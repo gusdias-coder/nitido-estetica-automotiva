@@ -51,12 +51,16 @@ for (const width of [360, 390, 768, 1440]) {
     await button("Ampliar pintura").click();
     for (const row of await page.locator(".guide button.row").all())
       await row.click();
-    for (const item of await page.locator("summary").all()) await item.click();
-    await button("Todas as áreas").click();
+    for (const item of await page
+      .locator("#duvidas summary, .treatments summary")
+      .all())
+      await item.click();
+    await button("6 áreas").click();
     await expect(page.locator("input:checked")).toHaveCount(6);
     await button("Limpar").click();
     for (const piece of await page.locator("path[role=button]").all())
       await piece.press("Enter");
+    await page.locator(".settings summary").click();
     for (const finish of ["Preto fosco", "Prata acetinado", "Azul metálico"])
       await button(finish).click();
     await button("Confirmar acabamento").click();
@@ -79,7 +83,7 @@ for (const width of [360, 390, 768, 1440]) {
     await page.locator("input[type=date]").fill("2099-01-01");
     await page.locator("select").selectOption("Tarde");
     await check();
-    await expect(page.locator("textarea")).toHaveValue(
+    await expect(page.locator("textarea[readonly]")).toHaveValue(
       /Teste 2025[\s\S]*Tarde/,
     );
   });

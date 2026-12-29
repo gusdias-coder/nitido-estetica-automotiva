@@ -15,7 +15,7 @@ Fotografias do Pexels, baixadas e convertidas em WebP para uso local. O componen
 | correcao.webp | [Polimento](https://www.pexels.com/photo/6870296/) | Gustavo Fring |
 | microfibra.webp | [Acabamento](https://www.pexels.com/photo/6872572/) | Tima Miroshnichenko |
 
-A galeria de abertura usa lavagem-porsche, correcao e interior. As fotografias ilustram os serviços desta demonstração conceitual.
+A galeria de abertura usa coupe, correcao e interior. As fotografias ilustram os serviços desta demonstração conceitual.
 
 O comparador usa dois quadros da [filmagem de Richard Tom no Pexels](https://www.pexels.com/video/close-up-on-car-light-while-washing-10785269/), aos 2 e 8 segundos. A mesma lanterna aparece antes e depois da aplicação de espuma. O vídeo local é uma versão reduzida e silenciosa do registro. A comparação preserva a ordem e as cores originais.
 

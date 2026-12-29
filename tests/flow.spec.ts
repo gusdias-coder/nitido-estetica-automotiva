@@ -34,7 +34,7 @@ test("Pedido por toque e teclado sem WebGL", async ({ page }) => {
   await button("Azul metálico").tap();
   await expect(page.locator("main")).not.toContainText("Incluído no pedido");
   await button("Confirmar acabamento").tap();
-  await page.getByRole("link", { name: "Adicionar ao orçamento" }).last().tap();
+  await page.locator("#protecao a.btn").tap();
   await button("SUV").tap();
   await page.reload({ waitUntil: "networkidle" });
   await button("Continuar").press("Enter");
@@ -43,7 +43,7 @@ test("Pedido por toque e teclado sem WebGL", async ({ page }) => {
   await button("Continuar").tap();
   await button("Voltar").tap();
   await button("Continuar").tap();
-  await expect(page.locator("textarea")).toHaveValue(
+  await expect(page.locator("textarea[readonly]")).toHaveValue(
     /Capô.*[\s\S]*Azul metálico[\s\S]*480,00/,
   );
   await page.evaluate(() =>
@@ -51,4 +51,29 @@ test("Pedido por toque e teclado sem WebGL", async ({ page }) => {
   );
   await button("Copiar pedido").tap();
   await expect(page.getByRole("status")).toContainText("manualmente");
+});
+test("Ano válido e rascunho completo", async ({ page }) => {
+  await page.goto(process.env.TEST_URL || "http://localhost:3000", {
+    waitUntil: "networkidle",
+  });
+  await page.locator(".headerAction").click();
+  await page.getByText("SUV", { exact: true }).click();
+  await page.getByLabel("Modelo (opcional)").fill("Tiguan");
+  const year = page.getByLabel("Ano (opcional)");
+  await year.fill("9999");
+  const next = page.getByText("Continuar", { exact: true });
+  await expect(next).toBeDisabled();
+  await year.fill("2021");
+  await page.getByLabel("Estado do carro").fill("Risco no capô");
+  await next.click();
+  await page.getByLabel("Lavagem detalhada").check();
+  await next.click();
+  await page.locator("input[type=date]").fill("2099-01-03");
+  await page.locator("select").selectOption("Tarde");
+  await page.locator("input[type=file]").setInputFiles("public/images/automotive/coupe.webp");
+  await expect(page.getByText("Compartilhar pedido com fotos")).toBeVisible();
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.locator("textarea[readonly]")).toHaveValue(
+    /Tiguan 2021[\s\S]*Risco no capô[\s\S]*03\/01\/2099[\s\S]*Tarde/,
+  );
 });

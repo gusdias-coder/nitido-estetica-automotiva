@@ -3,7 +3,7 @@ import Link from "next/link";
 import { automotiveAssets } from "./assets";
 import { useState } from "react";
 import { ArrowUpRight, Plus, Check, Eye, EyeOff } from "lucide-react";
-import { parts, finishes, toggle } from "./catalog";
+import { parts, finishes, toggle, sizes } from "./catalog";
 import { useOrder } from "./store";
 // Coordenadas na foto de estúdio em uma grade de 900 × 600.
 const regions = [
@@ -42,9 +42,11 @@ export default function Protection() {
   const { order, update } = useOrder();
   const [preview, set] = useState<number | null>(null);
   const [original, showOriginal] = useState(false);
+  const [wrap, mode] = useState(false);
   const color = preview ?? order.finish;
   const { areas, items } = order;
   function select(areas: number[]) {
+    mode(false);
     showOriginal(false);
     update({
       areas,
@@ -65,19 +67,63 @@ export default function Protection() {
             width="900"
             height="600"
           />
-          {!original && color >= 0 && (
-            <path
-              className="finish"
-              key={color}
-              fill={["#101214", "#dce3e9", "#2173e6"][color]}
-              fillOpacity={color === 1 ? 0.34 : 0.58}
-              d={regions
-                .filter((_, i) => i !== 3)
-                .map((r) => r.d)
-                .join(" ")}
-            />
+          {!original && wrap && color >= 0 && (
+            <>
+              <defs>
+                <clipPath id="paint">
+                  <path
+                    d="M217 267 L269 205 Q343 172 487 191 L513 198 Q432 191 364 199 L385 258 Q510 251 576 253 Q660 253 677 292 L501 298 L444 297 L445 312 L534 316 L534 311 L652 307 L652 295 L677 292 L694 326 L699 339 L685 337 L679 324 L440 348 L444 377 L487 376 L476 390 L444 392 L428 381 Q415 270 373 308 Q355 324 359 371 L252 345 Q246 261 214 306Z M238 249 L359 255 L349 200 L281 204Z"
+                    clipRule="evenodd"
+                  />
+                </clipPath>
+                <filter id="tint" colorInterpolationFilters="sRGB">
+                  <feColorMatrix type="saturate" values="0" />
+                  <feComponentTransfer>
+                    <feFuncR
+                      type="table"
+                      tableValues={
+                        [
+                          "0 .15 .28 .52 .86",
+                          "0 .41 .69 .83 1",
+                          "0 .06 .13 .39 .93",
+                        ][color]
+                      }
+                    />
+                    <feFuncG
+                      type="table"
+                      tableValues={
+                        [
+                          "0 .16 .29 .53 .88",
+                          "0 .43 .71 .85 1",
+                          "0 .21 .4 .65 .97",
+                        ][color]
+                      }
+                    />
+                    <feFuncB
+                      type="table"
+                      tableValues={
+                        [
+                          "0 .17 .3 .54 .89",
+                          "0 .46 .74 .88 1",
+                          "0 .46 .78 .94 1",
+                        ][color]
+                      }
+                    />
+                  </feComponentTransfer>
+                </filter>
+              </defs>
+              <image
+                key={color}
+                href={automotiveAssets + "estudio.webp"}
+                width="900"
+                height="600"
+                filter="url(#tint)"
+                clipPath="url(#paint)"
+              />
+            </>
           )}
           {!original &&
+            !wrap &&
             regions.map(({ d }, i) => (
               <path
                 key={d}
@@ -102,6 +148,7 @@ export default function Protection() {
             ))}
         </svg>
         {!original &&
+          !wrap &&
           regions.map(({ x, y }, i) => (
             <button
               type="button"
@@ -130,14 +177,21 @@ export default function Protection() {
           {original ? <EyeOff /> : <Eye />}
         </button>
       </div>
-      <p className="sr-only" aria-live="polite">
+      <p className="summaryLine" aria-live="polite">
         {areas.map((i) => parts[i]).join(", ") || "Nenhuma peça selecionada"}
       </p>
       <div className="settings">
+        <h3>Pacotes de PPF</h3>
+        <p>
+          Parcial cobre faróis e retrovisores. Frontal inclui também capô e
+          para-choque. As seis áreas acrescentam portas e teto, sem cobrir a
+          carroceria inteira.
+        </p>
         <div className="chips">
+          <button onClick={() => select([1, 3])}>Parcial</button>
           <button onClick={() => select([0, 1, 2, 3])}>Frontal</button>
           <button onClick={() => select(parts.map((_, i) => i))}>
-            Todas as áreas
+            6 áreas
           </button>
           <button onClick={() => select([])}>Limpar</button>
         </div>
@@ -153,7 +207,13 @@ export default function Protection() {
             </label>
           ))}
         </div>
-        <details>
+        <details
+          open={wrap}
+          onToggle={(e) => {
+            mode(e.currentTarget.open);
+            showOriginal(false);
+          }}
+        >
           <summary>Testar envelopamento</summary>
           <div className="chips">
             {finishes.map((name, i) => (
@@ -169,13 +229,34 @@ export default function Protection() {
               </button>
             ))}
           </div>
-          <p>Cores aproximadas.</p>
+          <p>
+            Prévia parcial. Confirme a cor com uma amostra física. Feche para
+            voltar ao PPF.
+          </p>
           <button className="inline" disabled={color < 0} onClick={confirm}>
             {order.finish === color && color >= 0
               ? "Incluído no pedido"
               : "Confirmar acabamento"}
           </button>
         </details>
+        <p className="fine">
+          Preço sob avaliação{" "}
+          {order.finish >= 0 ? " · " + finishes[order.finish] : ""}
+        </p>
+        <label>
+          Porte do seu veículo
+          <select
+            value={order.size}
+            onChange={(e) => update({ size: Number(e.target.value) })}
+          >
+            <option value="-1">Escolher depois</option>
+            {sizes.map((name, i) => (
+              <option key={name} value={i}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
         <Link href="/orcamento" className="btn mt-6">
           {areas.length || order.finish >= 0
             ? "Adicionar ao orçamento"

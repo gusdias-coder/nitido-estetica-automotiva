@@ -1342,7 +1342,8 @@ h3 {
   top: 110px;
   border-radius: 16px;
 }
-#resultados {
+#resultados.editorial,
+.caseStudy {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -1550,7 +1551,8 @@ aside button {
   .benefits strong {
     font-size: 16px;
   }
-  #resultados {
+  #resultados.editorial,
+  .caseStudy {
     display: block;
   }
   .serviceImage {
@@ -1660,5 +1662,294 @@ aside button {
 @media (min-width: 881px) {
   nav a {
     white-space: nowrap;
+  }
+}
+
+/* Estúdio */
+header {
+  --heading: #f6f6f5;
+  --text-muted: #c6c9cb;
+  --indicator: #ebc478;
+  --background: #101113;
+  --line: #313336;
+  --focus: #ebc478;
+  color: var(--heading);
+}
+header nav {
+  background: var(--background);
+  gap: clamp(18px, 2vw, 38px);
+}
+header .wrap {
+  height: 72px;
+}
+.headerAction,
+.btn,
+.actions .btn,
+.copy .actions a:not(.btn) {
+  border-radius: 7px;
+}
+.hero {
+  background: #08090a;
+}
+.hero .photo:after {
+  background:
+    linear-gradient(
+      90deg,
+      #08090a 10%,
+      #08090af0 29%,
+      #08090a42 57%,
+      transparent
+    ),
+    linear-gradient(transparent 67%, #060709ed);
+}
+.hero .photo {
+  left: 22%;
+}
+.hero .photo:after {
+  left: -30%;
+}
+.hero .copy {
+  text-align: left;
+}
+.copy h1 {
+  font-size: clamp(62px, 6.3vw, 98px);
+  margin: 22px 0;
+}
+.hero .copy p {
+  margin-left: 0;
+  max-width: 415px;
+  text-wrap: pretty;
+}
+.copy .actions,
+.copy .eyebrow {
+  justify-content: flex-start;
+}
+.eyebrow:after {
+  display: none;
+}
+.heroInner {
+  min-height: clamp(580px, 78svh, 850px);
+}
+#protecao {
+  background: #15171a;
+  color: #f6f6f5;
+  --heading: #fafafa;
+  --indicator: #f3ca80;
+  --text-muted: #c6c9cb;
+  --line: #43464a;
+  --control-border: #878b90;
+  --focus: #ffdb8b;
+  --surface: #212328;
+  --background: #15171a;
+  width: 100%;
+  max-width: none;
+  padding: 58px 6%;
+}
+.configurator {
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px 4%;
+  align-items: start;
+}
+.settings {
+  grid-column: 2;
+  grid-row: 1/3;
+  text-align: left;
+  max-width: 100%;
+  margin: 0;
+}
+.settings p {
+  font-size: 15px;
+  margin: 10px 0;
+}
+.settings .chips,
+.settings label {
+  justify-content: start;
+}
+.settings .grid {
+  grid-template-columns: 1fr 1fr;
+}
+.settings .chips button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.settings .chips button:is(:hover, [aria-pressed="true"]) {
+  background: var(--action);
+  color: var(--on-action);
+}
+.settings select {
+  color: white;
+}
+.settings a.btn {
+  width: 100%;
+  justify-content: center;
+}
+.car {
+  margin: 0;
+  align-self: end;
+}
+.summaryLine {
+  grid-column: 1;
+  color: #f3ca80;
+  align-self: start;
+}
+.diagnosis {
+  max-width: 840px;
+  justify-content: center;
+  margin: 32px auto 20px;
+}
+.diagnosis button[aria-pressed="true"] {
+  background: #191b1c;
+  color: white;
+}
+.treatments {
+  max-width: 820px;
+  margin: 28px auto;
+}
+#servicos .treatments p {
+  text-align: left;
+}
+.contact {
+  background: #f3f3f1;
+  text-align: center;
+  padding: 50px 6%;
+  border-radius: 14px;
+}
+.contact p,
+.contact a {
+  margin: 16px auto;
+  max-width: 620px;
+  justify-content: center;
+}
+@media (max-width: 950px) {
+  .configurator {
+    display: block;
+  }
+  .summaryLine {
+    margin: 16px 0 28px;
+  }
+  .settings {
+    max-width: 620px;
+    margin: auto;
+  }
+}
+@media (max-width: 760px) {
+  header .wrap {
+    height: 64px;
+    width: 93%;
+  }
+  .hero .photo {
+    inset: 0;
+    height: 55%;
+  }
+  .hero .photo:after {
+    inset: 0;
+    background: linear-gradient(transparent 40%, #08090a 99%);
+  }
+  .heroInner {
+    padding: clamp(215px, 61vw, 340px) 0 97px;
+    min-height: 0;
+  }
+  .hero .copy {
+    text-align: center;
+  }
+  .copy h1 {
+    font-size: clamp(43px, 11vw, 62px);
+    margin: 16px 0;
+  }
+  .copy h1 em {
+    font-size: 1.12em;
+  }
+  .hero .copy p {
+    margin: 0 auto 20px;
+    text-wrap: balance;
+  }
+  .copy .actions,
+  .copy .eyebrow {
+    justify-content: center;
+  }
+  .copy .actions a:not(.btn),
+  .copy .actions .btn {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .car {
+    margin-inline: -6vw;
+  }
+  .settings .chips {
+    gap: 4px;
+  }
+  .settings .chips button {
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .headerAction i,
+  .copy .actions svg {
+    display: none;
+  }
+  .headerAction {
+    padding: 0 10px;
+  }
+  .brand {
+    gap: 5px;
+  }
+}
+header nav.open,
+header .menu:hover {
+  background: #15171a;
+}
+header .menu:hover {
+  color: var(--action);
+}
+#protecao .chips button:enabled:hover {
+  background: var(--action-hover);
+  color: var(--on-action);
+}
+#protecao input[type="checkbox"] {
+  accent-color: #efc884;
+}
+#protecao .inline:hover {
+  color: white;
+}
+input[type="file"] {
+  min-width: 0;
+  width: 100%;
+  font-size: 14px;
+}
+input::file-selector-button {
+  background: #282b30;
+  color: white;
+  padding: 7px 10px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+@media (max-width: 950px) and (min-width: 761px) {
+  .hero .photo:after {
+    background:
+      linear-gradient(90deg, #08090afe, #08090ab8 47%, transparent 82%),
+      linear-gradient(transparent 60%, #08090ae0);
+  }
+}
+@media (max-width: 760px) and (min-height: 650px) {
+  .configurator:has(details[open]) .car {
+    position: sticky;
+    top: 64px;
+    z-index: 2;
+    max-height: 32svh;
+    overflow: hidden;
+  }
+  .configurator:has(details[open]) .car > svg {
+    max-height: 32svh;
+  }
+}
+@media (max-width: 390px) {
+  section.wrap > small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    gap: 8px;
   }
 }

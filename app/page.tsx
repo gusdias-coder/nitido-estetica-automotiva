@@ -1,64 +1,103 @@
-import { MobileAction, Hero, Compare, Guide, Action } from "./home";
+import { portfolio } from "./portfolio";
+import { whatsapp } from "./catalog";
+import { Hero, Compare, Guide, Action } from "./home";
 import Protection from "./protection";
 export default function Home() {
   return (
     <>
       <Hero />
-      <MobileAction />
-      <div className="benefits wrap">
-        {[
-          ["search", "Avaliação individual", "Conforme o estado do carro"],
-          ["shield-check", "Proteção por peça", "Você escolhe as áreas"],
-          ["whatsapp", "Orçamento pelo WhatsApp", "Revise antes de enviar"],
-        ].map(([icon, title, desc]) => (
-          <div key={icon}>
-            <i className={"bi bi-" + icon} aria-hidden="true" />
-            <div>
-              <strong>{title}</strong>
-              <p>{desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <section id="servicos" className="wrap">
-        <small>Serviços</small>
-        <h2>
-          Do interior à <em>pintura.</em>
-        </h2>
-        <p>Veja o que cada serviço inclui e quando vale a pena fazer.</p>
-        <Guide />
-      </section>
-      <section id="resultados" className="wrap editorial">
-        <div>
-          <small>Antes e depois</small>
-          <h2>
-            A pré-lavagem <em>de perto.</em>
-          </h2>
-          <p>
-            Antes da lavagem manual, a espuma ajuda a soltar a sujeira e reduz o
-            atrito da luva com a pintura.
-          </p>
-          <p>
-            Arraste a divisória para ver a mesma lanterna antes e depois da
-            aplicação.
-          </p>
-          <p className="fine">Demonstração de Richard Tom · Pexels</p>
-        </div>
-        <Compare />
-      </section>
       <section id="protecao" className="wrap">
-        <small>Proteção e acabamento</small>
-        <h2>
-          O que <em>proteger?</em>
-        </h2>
-        <p>Selecione as peças na foto para montar sua proteção com PPF.</p>
+        <small>01 / Simulador de PPF</small>
+        <h2>Escolha as peças</h2>
+        <p>Toque nos pontos para incluir ou retirar peças do orçamento.</p>
         <Protection />
       </section>
+      <section id="servicos" className="wrap">
+        <small>02 / Diagnóstico</small>
+        <h2>O que seu carro precisa?</h2>
+
+        <Guide />
+      </section>
+      {portfolio.length ? (
+        <div id="resultados">
+          {portfolio.map((work) => (
+            <section className="wrap editorial caseStudy" key={work.before}>
+              <div>
+                <small>Trabalho realizado</small>
+                <h2>{work.vehicle}</h2>
+                <p>{work.problem}</p>
+                <p>{work.treatment}</p>
+                <p>{work.result}</p>
+                <p className="fine">{work.credit}</p>
+              </div>
+              <Compare work={work} />
+            </section>
+          ))}
+        </div>
+      ) : (
+        <section id="resultados" className="wrap editorial">
+          <div>
+            <small>03 / Técnica de lavagem</small>
+            <h2>Como a espuma age</h2>
+            <p>
+              Antes da lavagem manual, a espuma ajuda a soltar a sujeira e reduz
+              o atrito da luva com a pintura.
+            </p>
+            <p>
+              Arraste a divisória para ver a mesma lanterna antes e depois da
+              aplicação. É uma etapa do processo.
+            </p>
+            <p className="fine">Demonstração de Richard Tom · Pexels</p>
+          </div>
+          <Compare />
+        </section>
+      )}
+      <section className="wrap contact">
+        <small>Estúdio · Demonstração</small>
+        <h2>Antes de contratar</h2>
+        <p>
+          Peça uma inspeção sob luz direta, fotos de trabalhos semelhantes e uma
+          proposta com material, prazo e garantia por escrito.
+        </p>
+        {process.env.NEXT_PUBLIC_ADDRESS && (
+          <a
+            className="inline"
+            href={
+              "https://www.google.com/maps/search/?api=1&query=" +
+              encodeURIComponent(process.env.NEXT_PUBLIC_ADDRESS)
+            }
+          >
+            <i className="bi bi-geo-alt" />
+            {process.env.NEXT_PUBLIC_ADDRESS}
+          </a>
+        )}
+        <p>{process.env.NEXT_PUBLIC_HOURS}</p>
+        {process.env.NEXT_PUBLIC_REVIEWS && (
+          <a className="inline" href={process.env.NEXT_PUBLIC_REVIEWS}>
+            Avaliações no Google ↗
+          </a>
+        )}
+        {whatsapp ? (
+          <a
+            className="btn"
+            href={
+              whatsapp +
+              "?text=" +
+              encodeURIComponent("Olá! Gostaria de avaliar meu carro.")
+            }
+          >
+            <i className="bi bi-whatsapp" /> Falar com especialista
+          </a>
+        ) : (
+          <p className="fine">
+            A NÍTIDO é um projeto conceitual da Site.on. As fotos são
+            ilustrativas e o simulador não efetua reservas.
+          </p>
+        )}
+      </section>{" "}
       <section id="duvidas" className="wrap editorial">
         <div>
-          <h2>
-            Dúvidas <em>frequentes.</em>
-          </h2>
+          <h2>Dúvidas frequentes</h2>
         </div>
         <div>
           {[
@@ -84,7 +123,7 @@ export default function Home() {
             ],
             [
               "Meu horário está reservado?",
-              "A equipe ainda precisa confirmar a data e o turno.",
+              "Não. A demonstração apenas prepara uma mensagem com sua preferência.",
             ],
           ].map(([q, a]) => (
             <details key={q}>
@@ -95,9 +134,7 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap flex flex-col items-center gap-6">
-        <h2>
-          Vamos cuidar do <em>seu carro?</em>
-        </h2>
+        <h2>Simule seu orçamento</h2>
         <Action />
       </section>
     </>

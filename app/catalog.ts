@@ -22,8 +22,12 @@ export const needs = [
   "Perda de brilho",
   "Carro novo",
   "Ainda tenho dúvida",
+  "Riscos leves",
+  "Mudar a cor",
+  "Pedras na estrada",
+  "Facilitar a lavagem",
 ];
-export const suggestions = [[0], [1], [2], [3, 4], []];
+export const suggestions = [[0], [1], [2], [3, 4], [], [2], [5], [3], [4]];
 export const notes = [
   "A pré-lavagem com espuma solta a sujeira antes do contato com a pintura. Depois vêm a lavagem manual da carroceria, a limpeza das rodas e a secagem com microfibra. Manchas de seiva ou piche pedem avaliação.",
   "A aspiração remove a sujeira solta. Em seguida, bancos, carpetes e painéis recebem produtos adequados ao tecido, couro ou plástico. O tempo de secagem e a remoção de manchas variam conforme o material.",
@@ -84,3 +88,37 @@ export function estimate({ items, size }: Order) {
     money(total)
   );
 }
+
+export const maxYear = Number(today().slice(0, 4)) + 1;
+export function validYear(value: string) {
+  return (
+    value === "" ||
+    (/^\d{4}$/.test(value) && +value >= 1886 && +value <= maxYear)
+  );
+}
+export const care = [
+  ["2–4 horas", "Seque com microfibra limpa para evitar marcas de água."],
+  [
+    "4–8 horas",
+    "Espere o tecido secar completamente antes de fechar o veículo.",
+  ],
+  [
+    "1–2 dias",
+    "A correção é permanente nas marcas removidas. Lavagens abrasivas criam novos riscos.",
+  ],
+  [
+    "1–5 dias",
+    "Evite jato de alta pressão nas bordas. A vida útil depende do filme e da exposição ao sol.",
+  ],
+  [
+    "1–2 dias",
+    "Respeite o tempo de cura do produto. A repelência diminui com o uso e exige manutenção.",
+  ],
+  [
+    "2–5 dias",
+    "Prefira lavagem manual. Sol e abrasão aceleram o desgaste do adesivo.",
+  ],
+];
+export const phone = process.env.NEXT_PUBLIC_WHATSAPP?.replace(/\D/g, "");
+export const whatsapp =
+  phone && /^\d{10,15}$/.test(phone) ? "https://wa.me/" + phone : "";

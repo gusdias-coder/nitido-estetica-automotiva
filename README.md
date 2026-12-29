@@ -10,7 +10,7 @@ Use Node 24 e npm. Execute `npm ci` e `npm run dev`. Abra http://localhost:3000.
 
 - Edite os serviços, sugestões, preços em centavos e fatores em `app/catalog.ts`. Preserve os índices usados no configurador e invalide a chave de sessão em `app/store.tsx` se alterar a ordem.
 - Para substituir imagens, atualize `public/images/automotive`, os enquadramentos em `app/style.css` e os créditos em ASSET_CREDITS.md.
-- Para habilitar a abertura do WhatsApp, copie .env.example para .env.local e defina NEXT_PUBLIC_WHATSAPP com DDI, DDD e número. Refazer o build após mudar a variável. Vazio ativa a cópia local. O pedido registra uma preferência de agenda e preços simulados. Modelo, ano e agenda ficam em memória apenas durante a navegação.
+- Para habilitar a abertura do WhatsApp, copie .env.example para .env.local e defina NEXT_PUBLIC_WHATSAPP com DDI, DDD e número. Refazer o build após mudar a variável. Vazio ativa cópia e compartilhamento com escolha de destinatário. O pedido registra uma preferência de agenda e preços simulados. Dados e etapa ficam em sessionStorage na aba. Fotos são temporárias e dependem do compartilhamento nativo do aparelho.
 - O configurador usa a fotografia do Hyundai NPX1, regiões SVG alinhadas à carroceria e uma lista sincronizada. O ícone de olho alterna a foto original e as seleções. Os acabamentos são aproximações de cor nas áreas visíveis. O comparador mostra dois momentos de uma pré-lavagem. Para mostrar correção de pintura, será necessário um par correspondente. A integração 3D depende de um GLB licenciado com seis regiões identificadas. Ao integrar 3D, carregar sob demanda, sincronizar com as áreas atuais e preservar a vista 2D em falhas.
 - O GitHub Pages publica a raiz de `main` em https://gusdias-coder.github.io/nitido-estetica-automotiva/. Depois de alterar o código, rode `npm run build`, copie o conteúdo de `out/` para a raiz com `cp -a out/. .` e envie a exportação junto com o código. Preserve `.nojekyll` para o Pages servir os arquivos de `_next/`.
 
@@ -20,7 +20,7 @@ Execute `npm run lint`, `npm run typecheck`, `npm test` e `npm run build`. Com o
 
 ## Sistema visual
 
-Em `app/style.css`, a navegação e o conteúdo usam branco e marfim, com texto grafite e botões dourados. Cada foto da abertura tem título e descrição próprios. Os links do menu acompanham a rolagem. A galeria aceita teclado e gestos horizontais.
+Em `app/style.css`, a navegação e o simulador usam grafite, com seções claras de leitura e ações douradas. Cada foto da abertura tem título e descrição próprios. Os links do menu acompanham a rolagem. A galeria aceita teclado e gestos horizontais.
 
 ## Referências técnicas no GitHub
 
@@ -37,3 +37,9 @@ Build, lint, TypeScript, três testes de lógica e cinco testes Playwright aprov
 O teste de vídeo confirma que o tempo de reprodução avança depois do clique. O comparador e o vídeo mostram a aplicação da espuma. As imagens de divulgação são referências de bancos de mídia, sem vínculo comercial com uma oficina real.
 
 A gravação da abertura em ambiente local com Chromium a 1440 px registrou LCP de 2,90 s durante testes paralelos e 0,59 s na repetição isolada com o servidor aquecido. CLS abaixo de 0,01 nas cinco larguras avaliadas. As medições locais não estimam o tempo em rede móvel.
+
+## Conteúdo comercial
+
+Preencha NEXT_PUBLIC_ADDRESS, NEXT_PUBLIC_HOURS e NEXT_PUBLIC_REVIEWS (link HTTPS para o perfil oficial) para exibir mapa, horários e avaliações. NEXT_PUBLIC_WHATSAPP habilita contato direto. Esses valores são públicos. Nenhum pedido é registrado no servidor.
+
+Para substituir a demonstração de lavagem, adicione registros autorizados em `app/portfolio.ts` e os arquivos em `public/images/automotive/`. Use antes e depois do mesmo carro e preserve os créditos. O comparador recorta a foto em formato quadrado, então confira o enquadramento. Substitua prazos e valores ilustrativos pelos aprovados pela empresa. Mantenha noindex enquanto a marca for demonstrativa.

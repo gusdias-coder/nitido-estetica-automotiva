@@ -11,10 +11,11 @@ export const metadata = {
         ? "https://gusdias-coder.github.io"
         : "http://localhost:3000"),
   ),
+  alternates: { canonical: (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/" },
   title: "NÍTIDO | Estética automotiva",
   description: "Escolha os cuidados para o seu carro e monte seu orçamento.",
   robots: { index: false, follow: false },
-  openGraph: { images: [automotiveAssets + "lavagem-porsche.webp"] },
+  openGraph: { images: [automotiveAssets + "coupe.webp"] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

@@ -5,9 +5,10 @@ import { useEffect, useRef, useState, createContext, useContext } from "react";
 import { Menu, X } from "lucide-react";
 const links = [
   ["inicio", "Início"],
+  ["protecao", "Simulador"],
   ["servicos", "Serviços"],
-  ["resultados", "Resultados"],
-  ["protecao", "Proteção"],
+  ["resultados", "Processo"],
+
   ["duvidas", "Dúvidas"],
 ];
 function Brand() {
@@ -25,7 +26,14 @@ import { initial, Order } from "./catalog";
 const Context = createContext({
   order: initial,
   update: (_patch: Partial<Order>) => {},
-  details: { model: "", year: "", date: "", period: "A combinar" },
+  details: {
+    model: "",
+    note: "",
+    step: "0",
+    year: "",
+    date: "",
+    period: "A combinar",
+  },
   edit: (_patch: Record<string, string>) => {},
 });
 export const useOrder = () => useContext(Context);
@@ -33,6 +41,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [order, setOrder] = useState(initial);
   const [details, setDetails] = useState({
     model: "",
+    note: "",
+    step: "0",
     year: "",
     date: "",
     period: "A combinar",
@@ -43,7 +53,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem("nitido-v1");
-      if (saved) queueMicrotask(() => setOrder(JSON.parse(saved)));
+      const savedOrder = JSON.parse(saved || "null");
+      const form = JSON.parse(sessionStorage.getItem("nitido-form") || "null");
+      queueMicrotask(() => {
+        if (Array.isArray(savedOrder?.items) && Array.isArray(savedOrder.areas))
+          setOrder(savedOrder);
+        if (form) setDetails((prev) => ({ ...prev, ...form }));
+      });
     } catch {}
   }, []);
   function update(patch: Partial<Order>) {
@@ -78,7 +94,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
         order,
         update,
         details,
-        edit: (patch) => setDetails({ ...details, ...patch }),
+        edit: (patch) => {
+          const next = { ...details, ...patch };
+          setDetails(next);
+          try {
+            sessionStorage.setItem("nitido-form", JSON.stringify(next));
+          } catch {}
+        },
       }}
     >
       <a className="skip" href="#conteudo">
@@ -118,7 +140,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           >
             <i
               aria-hidden="true"
-              className={home ? "bi bi-whatsapp" : "bi bi-arrow-left"}
+              className={home ? "bi bi-calculator" : "bi bi-arrow-left"}
             />
             {home ? label : "Início"}
           </Link>
